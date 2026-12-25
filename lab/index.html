@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Material lab: Churnaut</title>
+<style>
+@font-face{font-family:'Gothic Wide';src:url(https://fonts.gstatic.com/s/specialgothic/v3/1q2fY5WcG0Fg_v0fHc8BvIZ251TmXoCLgWxK.woff2) format('woff2');font-weight:400 700;font-stretch:116%;font-display:block}
+*{box-sizing:border-box}body{margin:0;background:#e9edee;font-family:'Gothic Wide',sans-serif;color:#0f1e2b}
+.stage{position:relative;height:100vh;touch-action:pan-y;overflow:hidden}.soft-canvas{position:absolute;inset:0;width:100%}
+.slab{position:absolute;inset:14px 14px 30px;border-radius:34px}
+.slab>*,#a>*{position:absolute;margin:0}
+h1{left:5%;top:12%;width:46%;font-size:clamp(34px,5.2vw,78px);line-height:1;letter-spacing:-.03em;font-weight:620}
+.is-live [data-ink]{color:transparent}
+.well{left:5%;top:66%;width:280px;height:62px;border-radius:20px}
+.btn{left:calc(5% + 304px);top:65%;width:170px;height:70px;border-radius:35px;display:grid;place-items:center;font-size:20px;font-weight:600}
+.card{left:62%;top:14%;width:27%;height:46%;border-radius:5px;padding:24px;font-size:15px;color:#5d6a74;transform:rotate(-5deg)}
+.k{width:96px;height:96px;border-radius:30px;top:73%}
+nav{position:fixed;z-index:9;left:50%;bottom:44px;translate:-50% 0;display:flex;gap:6px}nav a{font-size:13px;color:inherit;padding:6px 12px;background:#fff9;border-radius:9px;text-decoration:none}
+</style></head><body>
+<section class="stage" id="s"><div class="slab" data-slab>
+<h1 data-ink="5">Press here. It should push back.</h1>
+<div class="well" data-well="15" data-edge="26"></div>
+<div class="btn" data-raise="17" data-edge="34"><span data-ink="2" data-x>Press</span></div>
+<div data-shape id="a" style="position:static"><div class="card" data-card="-5">A solution for every business</div>
+</div><div class="k" style="left:62%" data-raise="17" data-edge="46"></div><div class="k" style="left:calc(62% + 112px)" data-raise="17" data-edge="46"></div><div class="k" style="left:calc(62% + 224px)" data-raise="17" data-edge="46"></div>
+</div></section>
+<nav><a href="?m=opal">Opaline</a><a href="?m=nubuck">Nubuck</a><a href="?m=emboss">Blind emboss</a></nav>
+<script src="../js/light.js"></script><script src="../js/gel.js"></script><script src="../js/optics.js"></script><script src="../js/surface.js"></script><script src="materials.js"></script>
+<script>
+const qs=new URLSearchParams(location.search),m=qs.get('m')||'opal',pal=qs.get('p')||m;const C=Churnaut;
+document.fonts.load("620 40px 'Gothic Wide'").then(()=>document.fonts.ready).then(()=>{const s=window.S=new C.Surface(document.getElementById('s'),{material:m,palette:C.palettes[pal]});C.surfaces.push(s);
+document.body.style.background=C.palettes[pal].ground;s.layout();s.show(document.getElementById('a'));C.wake();});
+</script></body></html>
